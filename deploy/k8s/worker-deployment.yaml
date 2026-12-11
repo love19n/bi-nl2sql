@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: datamind-query-worker
+  namespace: datamind
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: datamind-query-worker
+  template:
+    metadata:
+      labels:
+        app: datamind-query-worker
+    spec:
+      containers:
+        - name: worker
+          image: registry.example.com/datamind/bi-worker:0.1.0
+          command: ["python", "-m", "bi_nl2sql.workers.query_worker"]
+          envFrom:
+            - configMapRef:
+                name: datamind-config
+          resources:
+            requests:
+              cpu: "1"
+              memory: "2Gi"
+            limits:
+              cpu: "4"
+              memory: "8Gi"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: datamind-attribution-worker
+  namespace: datamind
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: datamind-attribution-worker
+  template:
+    metadata:
+      labels:
+        app: datamind-attribution-worker
+    spec:
+      containers:
+        - name: worker
+          image: registry.example.com/datamind/bi-worker:0.1.0
+          command: ["python", "-m", "bi_nl2sql.workers.attribution_worker"]
+          envFrom:
+            - configMapRef:
+                name: datamind-config

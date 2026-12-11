@@ -1,0 +1,41 @@
+global:
+  imageRegistry: registry.example.com/datamind
+  imageTag: "0.1.0"
+
+api:
+  replicaCount: 3
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "2"
+      memory: 4Gi
+
+worker:
+  queryReplicaCount: 4
+  attributionReplicaCount: 2
+  evalReplicaCount: 1
+
+ws:
+  replicaCount: 3
+
+ingress:
+  host: bi.example.com
+  tlsSecret: datamind-tls
+
+mysql:
+  host: mysql.datamind.svc.cluster.local
+  database: datamind
+
+clickhouse:
+  host: clickhouse.datamind.svc.cluster.local
+  replicas: 2
+
+redis:
+  host: redis.datamind.svc.cluster.local
+
+evaluation:
+  gateEnabled: true
+  minSchemaRecall: 0.85
+  minSqlAccuracy: 0.78

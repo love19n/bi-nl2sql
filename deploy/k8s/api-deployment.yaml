@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: datamind-api
+  namespace: datamind
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: datamind-api
+  template:
+    metadata:
+      labels:
+        app: datamind-api
+    spec:
+      containers:
+        - name: api
+          image: registry.example.com/datamind/bi-api:0.1.0
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: datamind-config
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "2"
+              memory: "4Gi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: datamind-api
+  namespace: datamind
+spec:
+  selector:
+    app: datamind-api
+  ports:
+    - port: 8000
+      targetPort: 8000

@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: datamind-ws-gateway
+  namespace: datamind
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: datamind-ws-gateway
+  template:
+    metadata:
+      labels:
+        app: datamind-ws-gateway
+    spec:
+      containers:
+        - name: ws
+          image: registry.example.com/datamind/bi-api:0.1.0
+          command: ["uvicorn", "bi_nl2sql.main:app", "--host", "0.0.0.0", "--port", "8000"]
+          envFrom:
+            - configMapRef:
+                name: datamind-config
+          resources:
+            requests:
+              cpu: "300m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: datamind-ws
+  namespace: datamind
+spec:
+  selector:
+    app: datamind-ws-gateway
+  ports:
+    - port: 8000
+      targetPort: 8000

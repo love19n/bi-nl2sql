@@ -1,0 +1,3 @@
+{"case_id":"attr-001","question":"上个月销售额为什么下降？按区域归因","metric":"销售额","dimension":"区域","gold_driver":"华东"}
+{"case_id":"attr-002","question":"Q3 费用为什么上升？按部门归因","metric":"费用","dimension":"部门","gold_driver":"市场部"}
+{"case_id":"attr-003","question":"本月订单量为什么下降？按渠道归因","metric":"订单量","dimension":"渠道","gold_driver":"线下"}

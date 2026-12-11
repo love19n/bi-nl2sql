@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: datamind-config
+  namespace: datamind
+data:
+  APP_ENV: "prod"
+  LOG_LEVEL: "INFO"
+  LLM_GATEWAY_URL: "http://model-gateway:8000/v1"
+  CLICKHOUSE_HOST: "clickhouse.datamind.svc.cluster.local"
+  REDIS_URL: "redis://redis.datamind.svc.cluster.local:6379/0"
+  MQ_URL: "amqp://rabbitmq.datamind.svc.cluster.local:5672/"
+  EVAL_GATE_ENABLED: "true"

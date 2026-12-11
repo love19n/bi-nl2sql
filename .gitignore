@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+eval/reports/*.json
+outputs/
+admin-console/node_modules/
+admin-console/dist/

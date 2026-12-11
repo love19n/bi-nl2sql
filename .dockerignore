@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+admin-console/node_modules
+admin-console/dist
+eval/reports
+outputs
+docs
+tests
