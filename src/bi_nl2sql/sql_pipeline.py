@@ -324,6 +324,9 @@ class SQLValidator:
             )
 
         for func in tree.find_all(exp.Func):
+            # In sqlglot, boolean connectors (AND/OR/XOR) inherit from Func but are operators.
+            if isinstance(func, exp.Connector):
+                continue
             if isinstance(func, exp.Anonymous):
                 name = str(
                     getattr(func, "this", "")
