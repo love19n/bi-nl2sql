@@ -11,8 +11,8 @@ try:
 except ImportError:  # pragma: no cover
     jieba = None
 
-from .catalog import SchemaCatalog
-from .models import IntentResult, RetrievalResult
+from ..catalog import SchemaCatalog
+from ..models import IntentResult, RetrievalResult
 
 _TOKEN_RE = re.compile(r"[a-zA-Z0-9_]+|[一-鿿]")
 
